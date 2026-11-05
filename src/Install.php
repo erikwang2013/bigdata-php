@@ -120,7 +120,7 @@ final class Install
 
     private static function ensureDirectory(string $directory): bool
     {
-        return is_dir($directory) || mkdir($directory, 0777, true) || is_dir($directory);
+        return is_dir($directory) || mkdir($directory, 0755, true) || is_dir($directory);
     }
 
     private static function writeApp(string $file): void

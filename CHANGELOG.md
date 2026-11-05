@@ -3,6 +3,36 @@
 All notable changes to `erikwang2013/bigdata-php` are documented here.
 Versions follow `vMAJOR.MINOR.PATCH`.
 
+## [2.2.1] - 2026-11-05
+
+### Security
+
+- HBase `scannerGet()` / `scannerDelete()` now reject absolute scanner URLs
+  whose scheme, host or port differs from `baseUrl`, before any request is
+  sent, so Basic auth cannot be forwarded to another origin.
+- The site keeps the busuanzi page-view counter but forces its script URL to
+  HTTPS; the sample nginx config now enables HSTS and a CSP that only allows
+  the counter origin in addition to `'self'`. Config auto-publishing creates
+  directories with `0755` instead of `0777`.
+
+### Changed
+
+- GitHub Actions are pinned to commit SHAs (`actions/checkout` v7.0.1,
+  `shivammathur/setup-php` 2.40.0); demo and CI container images are pinned by
+  digest. Airflow remains on 2.10.5, the last 2.x release; Airflow 3.x needs
+  the v2 API and a different auth flow.
+- Site theme, pet expressions and diagrams use open-source font stacks instead
+  of commercial font names.
+
+### Removed
+
+- Unused generated Thrift server processor and constants, plus an unreferenced
+  WebP expression sheet.
+
+### Tests
+
+- 298 unit tests / 998 assertions; the built-site Playwright audit passes.
+
 ## [2.2.0] - 2026-10-30
 
 ### Added

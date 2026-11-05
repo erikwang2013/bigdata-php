@@ -1,6 +1,6 @@
 services:
   cassandra:
-    image: cassandra:5.0
+    image: cassandra:5.0@sha256:357ceb28cb0a0c8e0d2ee45fd7a245df91f2f06d8f95f7f549db9dca7e10eab8
     ports:
       - "9042:9042"
     environment:

@@ -96,7 +96,10 @@ batch of up to `limit` rows; use `scannerCreate()` / `scannerGet()` to page
 through larger tables.
 
 Scanner ids returned by `scannerCreate()` include the table path, so pass the
-value straight to `scannerGet()` and `scannerDelete()`.
+value straight to `scannerGet()` and `scannerDelete()`. Absolute URLs are
+accepted only when their scheme, host and port match `baseUrl`; other origins
+are rejected before the request is sent, so Basic auth is never forwarded to
+another host.
 
 ## Errors
 
@@ -104,7 +107,10 @@ value straight to `scannerGet()` and `scannerDelete()`.
   with the status code and response body (`$statusCode`, `$body`).
 - Network and timeout failures throw
   `Erikwang2013\BigData\Exception\ConnectionException`.
-- Both extend `Erikwang2013\BigData\Exception\BigDataException`.
+- A cross-origin absolute scanner URL throws `InvalidArgumentException`
+  before the request is sent.
+- Both HTTP exceptions extend
+  `Erikwang2013\BigData\Exception\BigDataException`.
 
 ## Notes
 

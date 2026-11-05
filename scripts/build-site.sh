@@ -86,6 +86,26 @@ for name in ("index.html", "en.html", "404.html"):
 print("Injected docs/site/theme.css")
 PY
 
+# The shared builder emits the page-view counter with a protocol-relative URL.
+# Force HTTPS so the page cannot downgrade; the CSP allows only this origin.
+python3 - "$ROOT/site" <<'PY'
+import sys
+from pathlib import Path
+
+site = Path(sys.argv[1])
+
+for name in ("index.html", "en.html", "404.html"):
+    page = site / name
+    html = page.read_text(encoding="utf-8")
+    html = html.replace('src="//busuanzi.ibruce.info/', 'src="https://busuanzi.ibruce.info/')
+    if 'src="//busuanzi.ibruce.info/' in html:
+        raise SystemExit(f"error: protocol-relative counter URL in {page}")
+    if name != "404.html" and "busuanzi_container_page_pv" not in html:
+        raise SystemExit(f"error: page-view counter missing in {page}")
+    page.write_text(html, encoding="utf-8")
+print("Forced HTTPS for the busuanzi counter")
+PY
+
 python3 "$ROOT/scripts/build-docs-page.py"
 python3 "$ROOT/scripts/build-driver-pages.py"
 

@@ -153,21 +153,13 @@ location /bigdata/ {
 `add_header` is not inherited by a location that declares its own headers, so
 keep the security and cache headers together in each `location` block.
 
-## Optional busuanzi counter
+## Busuanzi page-view counter
 
-The footer includes the busuanzi page-view counter, the only external request on
-the page (`//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js`). It is
-async and does not block rendering. To remove it after a build, strip the whole
-footer-info block (script plus placeholder):
-
-```bash
-perl -0pi -e 's#\s*<div class="footer-info" id="busuanzi">.*?</div>##s' \
-  site/index.html site/en.html
-```
-
-Alternatively block `busuanzi.ibruce.info` at the edge or with the CSP
-`script-src`; the placeholder will then stay at zero, so the strip above gives a
-cleaner footer. Do not edit the builder for this; keep it a deploy-time step.
+The footer includes the busuanzi page-view counter, the only external request.
+The builder emits a protocol-relative `//busuanzi.ibruce.info/...` script URL;
+`scripts/build-site.sh` rewrites it to explicit `https://` before generating the
+docs and driver pages, and the CSP in `docs/site/nginx.conf` allows only that
+origin. Do not edit the builder; keep this as a build step.
 
 ## Performance notes
 

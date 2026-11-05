@@ -10,11 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     services:
       trino:
-        image: trinodb/trino:latest
+        image: trinodb/trino:latest@sha256:2704eb53935af5e582d63d6033e9bf99d20c325e9b0e30b1016ef59a4773979f
         ports:
           - 8080:8080
       cassandra:
-        image: cassandra:5.0
+        image: cassandra:5.0@sha256:357ceb28cb0a0c8e0d2ee45fd7a245df91f2f06d8f95f7f549db9dca7e10eab8
         ports:
           - 9042:9042
         options: >-
@@ -24,8 +24,8 @@ jobs:
           --health-retries 30
           --health-start-period 60s
     steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
           coverage: none
@@ -42,15 +42,15 @@ jobs:
     timeout-minutes: 20
     services:
       hive:
-        image: apache/hive:4.0.1
+        image: apache/hive:4.0.1@sha256:5194161ef50b80875f937dff04936df047cbe894e9727ab8f0606349345b1bd3
         ports:
           - 10000:10000
         env:
           SERVICE_NAME: hiveserver2
           DB_DRIVER: derby
     steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
           coverage: none
@@ -84,8 +84,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
           coverage: none

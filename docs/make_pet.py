@@ -122,7 +122,7 @@ PET = Template('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" 
 
     <!-- 19-platform badge -->
     <circle cx="258" cy="142" r="23" fill="url(#badgeGrad)" stroke="#0F172A" stroke-width="4"/>
-    <text x="258" y="150" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#7C2D12">19</text>
+    <text x="258" y="150" text-anchor="middle" font-family="'Noto Sans SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', 'Liberation Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="#7C2D12">19</text>
 
     <!-- scarf -->
     <path d="M108 244 Q180 270 252 244 L248 264 Q180 288 112 264 Z" fill="url(#scarfGrad)" stroke="#0F172A" stroke-width="4"/>

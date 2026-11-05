@@ -2,7 +2,7 @@ name: bigdata-php-demo
 
 services:
   trino:
-    image: trinodb/trino:latest
+    image: trinodb/trino:latest@sha256:2704eb53935af5e582d63d6033e9bf99d20c325e9b0e30b1016ef59a4773979f
     ports:
       - "${TRINO_PORT:-8080}:8080"
     healthcheck:
@@ -13,7 +13,7 @@ services:
       start_period: 30s
 
   flink-jobmanager:
-    image: flink:1.20-scala_2.12
+    image: flink:1.20-scala_2.12@sha256:d14a9135153c9de1ee7c2b3b1c66ace134dc626873c811a3b50c080943c19d4c
     command: jobmanager
     ports:
       - "${FLINK_UI_PORT:-8084}:8081"
@@ -29,7 +29,7 @@ services:
       start_period: 20s
 
   flink-taskmanager:
-    image: flink:1.20-scala_2.12
+    image: flink:1.20-scala_2.12@sha256:d14a9135153c9de1ee7c2b3b1c66ace134dc626873c811a3b50c080943c19d4c
     command: taskmanager
     environment:
       FLINK_PROPERTIES: |
@@ -47,7 +47,7 @@ services:
       start_period: 20s
 
   flink-sql-gateway:
-    image: flink:1.20-scala_2.12
+    image: flink:1.20-scala_2.12@sha256:d14a9135153c9de1ee7c2b3b1c66ace134dc626873c811a3b50c080943c19d4c
     command:
       - /opt/flink/bin/sql-gateway.sh
       - start-foreground
@@ -73,7 +73,7 @@ services:
       start_period: 20s
 
   airflow:
-    image: apache/airflow:2.10.5
+    image: apache/airflow:2.10.5@sha256:6499a680a93463846d3a6be980e85d601dc97b0d81e82eed9ef5e5cb9da31b79
     ports:
       - "${AIRFLOW_PORT:-8081}:8080"
     environment:

@@ -15,7 +15,9 @@ The container reports healthy once `cqlsh` can query `system.local` (about 60-90
 docker compose ps
 ```
 
-If `cassandra:5.0` is not available on your registry, use `cassandra:4.1` — the driver and tests work with both.
+The compose file pins `cassandra:5.0` by digest. If that digest is unavailable on
+your registry, replace the image line with `cassandra:4.1` (or another digest) —
+the driver and tests work with both.
 
 ## Run the integration test
 

@@ -219,11 +219,29 @@ final class HBaseClient
 
     private function scannerUrl(string $scannerId): string
     {
-        if (str_starts_with($scannerId, 'http://') || str_starts_with($scannerId, 'https://')) {
-            return $scannerId;
+        if (!str_starts_with($scannerId, 'http://') && !str_starts_with($scannerId, 'https://')) {
+            return $this->url($scannerId);
         }
 
-        return $this->url($scannerId);
+        $scanner = parse_url($scannerId);
+        $base = parse_url($this->config->baseUrl);
+
+        if (!is_array($scanner) || !is_array($base) || $this->origin($scanner) !== $this->origin($base)) {
+            throw new \InvalidArgumentException(
+                'Scanner id must be a path or an absolute URL on the configured HBase origin.',
+            );
+        }
+
+        return $scannerId;
+    }
+
+    /** @param array<string, mixed> $parts */
+    private function origin(array $parts): array
+    {
+        $scheme = strtolower((string) ($parts['scheme'] ?? ''));
+        $port = $parts['port'] ?? ($scheme === 'https' ? 443 : 80);
+
+        return [$scheme, strtolower((string) ($parts['host'] ?? '')), (int) $port];
     }
 
     private function locationPath(string $location): string

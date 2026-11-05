@@ -138,6 +138,23 @@ final class HBaseClientTest extends TestCase
         self::assertSame('/users/scanner/scan42', $this->requestPath(2));
     }
 
+    public function test_scanner_url_must_match_configured_origin(): void
+    {
+        $client = $this->client([]);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $client->scannerGet('http://evil.example/users/scanner/scan42');
+    }
+
+    public function test_same_origin_absolute_scanner_url_is_allowed(): void
+    {
+        $client = $this->client([new Response(200, [], '{"Row":[]}')]);
+
+        self::assertSame([], $client->scannerGet('http://hbase.local:8080/users/scanner/scan42'));
+        self::assertSame('/users/scanner/scan42', $this->requestPath(0));
+        self::assertSame('count=100', $this->history[0]['request']->getUri()->getQuery());
+    }
+
     public function test_tables_list_parsed(): void
     {
         $client = $this->client([

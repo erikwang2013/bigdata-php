@@ -85,5 +85,8 @@ docker compose down
   triggerer in one container with the SequentialExecutor; do not use it for
   real workloads.
 - **Docker Hub access.** If pulls fail, configure a registry mirror in the
-  Docker daemon; the images are `trinodb/trino:latest`,
-  `flink:1.20-scala_2.12` and `apache/airflow:2.10.5`.
+  Docker daemon. Images are pinned by digest in `docker-compose.yml`:
+  `trinodb/trino:latest`, `flink:1.20-scala_2.12` and
+  `apache/airflow:2.10.5`. Airflow 2.10.5 is the last 2.x release; the demo and
+  the driver use the v1 REST API, so moving to Airflow 3.x also requires driver
+  work. Update the tag and digest together.
