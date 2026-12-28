@@ -222,13 +222,16 @@ final class RestCatalogClient
             ],
         ], false));
 
-        if (!isset($payload['access_token'])) {
+        if (!isset($payload['access_token']) || !is_string($payload['access_token']) || $payload['access_token'] === '') {
             throw new RequestException('Iceberg OAuth token response is missing "access_token".');
         }
 
-        $this->cachedToken = (string) $payload['access_token'];
+        $this->cachedToken = $payload['access_token'];
         $expiresIn = (int) ($payload['expires_in'] ?? 0);
-        $this->tokenExpiresAt = microtime(true) + max(0, $expiresIn - 30);
+        // Refresh 30 seconds early; short lifetimes keep half their TTL, and a
+        // missing expires_in falls back to a 5-minute cache instead of no cache.
+        $ttl = $expiresIn > 0 ? $expiresIn - min(30, $expiresIn / 2) : 300;
+        $this->tokenExpiresAt = microtime(true) + $ttl;
 
         return $this->cachedToken;
     }

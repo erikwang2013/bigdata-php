@@ -55,4 +55,11 @@ final class HudiTableTest extends TestCase
     {
         self::assertSame('20240101000005', $this->table()->latestCommit());
     }
+
+    public function test_open_rejects_empty_base_path(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        HudiTable::open('', new LocalStorage());
+    }
 }

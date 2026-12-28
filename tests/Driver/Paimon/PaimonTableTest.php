@@ -46,4 +46,11 @@ final class PaimonTableTest extends TestCase
             $this->table()->options(),
         );
     }
+
+    public function test_open_rejects_empty_base_path(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        PaimonTable::open('', new LocalStorage());
+    }
 }

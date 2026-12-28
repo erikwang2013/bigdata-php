@@ -51,6 +51,10 @@ final class DeltaLog
 
     public static function open(string $basePath, DeltaStorage $storage): self
     {
+        if (trim($basePath) === '') {
+            throw new \InvalidArgumentException('Delta table base path must be non-empty.');
+        }
+
         return new self(rtrim($basePath, '/'), $storage);
     }
 

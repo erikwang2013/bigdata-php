@@ -229,6 +229,39 @@ final class HBaseClientTest extends TestCase
         self::assertSame('count=2', $this->history[1]['request']->getUri()->getQuery());
     }
 
+    public function test_scan_cleanup_failure_does_not_mask_scan_error(): void
+    {
+        $logger = new class extends AbstractLogger {
+            public array $records = [];
+
+            public function log($level, string|\Stringable $message, array $context = []): void
+            {
+                $this->records[] = ['level' => $level, 'message' => (string) $message, 'context' => $context];
+            }
+        };
+
+        $client = $this->client([
+            new Response(201, ['Location' => '/users/scanner/scan7']),
+            new Response(500, [], 'scan failed'),
+            new Response(500, [], 'cleanup failed'),
+        ], $logger);
+
+        try {
+            $client->scan('users');
+            self::fail('Expected RequestException from scannerGet.');
+        } catch (RequestException $e) {
+            self::assertStringContainsString('scan failed', $e->getMessage());
+        }
+
+        $warnings = array_values(array_filter(
+            $logger->records,
+            static fn (array $record): bool => $record['level'] === LogLevel::WARNING,
+        ));
+        self::assertCount(1, $warnings);
+        self::assertSame(['scanner' => '/users/scanner/scan7'], $warnings[0]['context']);
+        self::assertCount(3, $this->history);
+    }
+
     public function test_exhausted_scanner_returns_empty_array(): void
     {
         $client = $this->client([new Response(204)]);
