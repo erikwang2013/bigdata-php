@@ -60,15 +60,15 @@ final class CassandraConfig
 
         return new self(
             contactPoints: array_values(array_map('strval', $points)),
-            keyspace: (string) ($config['keyspace'] ?? ''),
-            username: (string) ($config['username'] ?? ''),
-            password: (string) ($config['password'] ?? ''),
-            protocolVersion: (int) ($config['protocol_version'] ?? 4),
-            connectTimeout: (float) ($config['connect_timeout'] ?? 5.0),
-            timeout: (float) ($config['timeout'] ?? 10.0),
+            keyspace: Config::string($config, ['keyspace'], '') ?? '',
+            username: Config::string($config, ['username'], '') ?? '',
+            password: Config::string($config, ['password'], '') ?? '',
+            protocolVersion: Config::int($config, ['protocol_version'], 4),
+            connectTimeout: Config::float($config, ['connect_timeout'], 5.0),
+            timeout: Config::float($config, ['timeout'], 10.0),
             tls: Config::bool($config, ['tls'], false),
             verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
-            nodeSelection: (string) ($config['node_selection'] ?? 'random'),
+            nodeSelection: Config::string($config, ['node_selection'], 'random') ?? 'random',
         );
     }
 }

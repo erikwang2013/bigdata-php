@@ -76,4 +76,11 @@ final class DeltaLogTest extends TestCase
 
         DeltaLog::open(__DIR__ . '/Fixtures/missing', new LocalStorage());
     }
+
+    public function test_open_rejects_empty_base_path(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        DeltaLog::open('', new LocalStorage());
+    }
 }

@@ -43,6 +43,18 @@ final class BigDataTest extends TestCase
         BigData::driver('hudi');
     }
 
+    public function test_hudi_and_paimon_reject_empty_base_path(): void
+    {
+        foreach (['hudi', 'paimon'] as $driver) {
+            try {
+                BigData::driver($driver, ['base_path' => '']);
+                self::fail('Expected InvalidArgumentException for an empty base_path.');
+            } catch (\InvalidArgumentException $e) {
+                self::assertStringContainsString('base path', $e->getMessage());
+            }
+        }
+    }
+
     public function test_available_is_a_subset_of_drivers(): void
     {
         $available = BigData::available();

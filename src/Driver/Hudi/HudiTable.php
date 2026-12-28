@@ -31,6 +31,10 @@ final class HudiTable
 
     public static function open(string $basePath, HudiStorage $storage): self
     {
+        if (trim($basePath) === '') {
+            throw new \InvalidArgumentException('Hudi table base path must be non-empty.');
+        }
+
         return new self(rtrim($basePath, '/'), $storage);
     }
 

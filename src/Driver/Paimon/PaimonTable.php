@@ -27,6 +27,10 @@ final class PaimonTable
 
     public static function open(string $basePath, PaimonStorage $storage): self
     {
+        if (trim($basePath) === '') {
+            throw new \InvalidArgumentException('Paimon table base path must be non-empty.');
+        }
+
         return new self(rtrim($basePath, '/'), $storage);
     }
 

@@ -97,7 +97,9 @@ looping. All methods return the catalog's decoded response payloads verbatim.
 When `token` is set it is sent as a `Bearer` token. Otherwise, if `client_id` and
 `client_secret` are set, the client requests a token from `/v1/oauth/tokens`
 (`client_credentials` grant, form encoded) and reuses it until 30 seconds before
-`expires_in`.
+`expires_in`. Tokens with a shorter lifetime keep half of their TTL, and a
+response without a positive `expires_in` is cached for 300 seconds; a missing
+or non-string `access_token` raises `RequestException`.
 
 ## Logging
 

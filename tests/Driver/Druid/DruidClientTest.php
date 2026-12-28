@@ -5,6 +5,7 @@ namespace Erikwang2013\BigData\Tests\Driver\Druid;
 
 use Erikwang2013\BigData\Driver\Druid\DruidClient;
 use Erikwang2013\BigData\Driver\Druid\DruidConfig;
+use Erikwang2013\BigData\Exception\RequestException;
 use Erikwang2013\BigData\Support\ResultSet;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
@@ -74,6 +75,16 @@ final class DruidClientTest extends TestCase
         ]);
 
         self::assertSame([['v' => null], ['v' => ''], ['v' => 0]], $client->sql('SELECT v')->rows());
+    }
+
+    public function test_sql_rejects_non_object_rows(): void
+    {
+        $client = $this->client([new Response(200, [], json_encode([['a' => 1], 'not-an-object']))]);
+
+        $this->expectException(RequestException::class);
+        $this->expectExceptionMessage('expected a JSON array of row objects');
+
+        $client->sql('SELECT 1');
     }
 
     public function test_sql_empty_context_is_sent_as_json_object(): void

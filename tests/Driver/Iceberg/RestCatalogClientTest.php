@@ -266,6 +266,40 @@ final class RestCatalogClientTest extends TestCase
         self::assertSame('Bearer oauth-token', $this->history[2]['request']->getHeaderLine('Authorization'));
     }
 
+    public function test_oauth_token_without_expires_in_is_reused(): void
+    {
+        $client = $this->client([
+            new Response(200, [], json_encode(['access_token' => 'oauth-token'])),
+            new Response(200, [], json_encode(['namespaces' => [['analytics']]])),
+            new Response(200, [], json_encode(['namespaces' => [['analytics']]])),
+        ], [
+            'client_id' => 'client',
+            'client_secret' => 'secret',
+        ]);
+
+        self::assertSame([['analytics']], $client->namespaces());
+        self::assertSame([['analytics']], $client->namespaces());
+        self::assertCount(3, $this->history);
+        self::assertSame('Bearer oauth-token', $this->history[2]['request']->getHeaderLine('Authorization'));
+    }
+
+    public function test_oauth_token_response_requires_string_access_token(): void
+    {
+        $client = $this->client([
+            new Response(200, [], json_encode(['access_token' => ['not-a-string'], 'expires_in' => 3600])),
+        ], [
+            'client_id' => 'client',
+            'client_secret' => 'secret',
+        ]);
+
+        try {
+            $client->namespaces();
+            self::fail('Expected RequestException for a non-string access token.');
+        } catch (RequestException $e) {
+            self::assertStringContainsString('access_token', $e->getMessage());
+        }
+    }
+
     public function test_create_table_posts_schema(): void
     {
         $schema = $this->schema();

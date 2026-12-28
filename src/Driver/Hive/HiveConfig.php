@@ -30,32 +30,32 @@ final class HiveConfig
             throw new \InvalidArgumentException('Hive config requires a non-empty "host".');
         }
 
-        $auth = strtoupper((string) ($config['auth'] ?? 'NONE'));
+        $auth = strtoupper(Config::string($config, ['auth'], 'NONE') ?? 'NONE');
         if (!in_array($auth, ['NONE', 'NOSASL', 'PLAIN', 'LDAP'], true)) {
             throw new \InvalidArgumentException('Hive config "auth" must be NONE, NOSASL, PLAIN or LDAP.');
         }
 
-        $transport = strtolower((string) ($config['transport'] ?? 'binary'));
+        $transport = strtolower(Config::string($config, ['transport'], 'binary') ?? 'binary');
         if (!in_array($transport, ['binary', 'http'], true)) {
             throw new \InvalidArgumentException('Hive config "transport" must be binary or http.');
         }
 
-        $scheme = strtolower((string) ($config['scheme'] ?? $config['http_scheme'] ?? 'http'));
+        $scheme = strtolower(Config::string($config, ['scheme', 'http_scheme'], 'http') ?? 'http');
         if (!in_array($scheme, ['http', 'https'], true)) {
             throw new \InvalidArgumentException('Hive config "scheme" must be http or https.');
         }
 
         return new self(
             host: $host,
-            port: (int) ($config['port'] ?? 10000),
-            username: (string) ($config['username'] ?? 'php'),
-            password: isset($config['password']) ? (string) $config['password'] : null,
+            port: Config::int($config, ['port'], 10000),
+            username: Config::string($config, ['username'], 'php') ?? 'php',
+            password: Config::string($config, ['password']),
             auth: $auth,
             transport: $transport,
-            httpPath: (string) ($config['httpPath'] ?? $config['http_path'] ?? '/cliservice'),
-            database: (string) ($config['database'] ?? 'default'),
+            httpPath: Config::string($config, ['httpPath', 'http_path'], '/cliservice') ?? '/cliservice',
+            database: Config::string($config, ['database'], 'default') ?? 'default',
             verifySsl: Config::bool($config, ['verifySsl', 'verify_ssl'], true),
-            timeout: (float) ($config['timeout'] ?? 30.0),
+            timeout: Config::float($config, ['timeout'], 30.0),
             scheme: $scheme,
             tls: Config::bool($config, ['tls'], false),
         );

@@ -112,10 +112,21 @@ final class HBaseClient
         $scanner = $this->scannerCreate($table, $options);
 
         try {
-            return $this->scannerGet($scanner, (int) ($options['limit'] ?? 100));
-        } finally {
-            $this->scannerDelete($scanner);
+            $rows = $this->scannerGet($scanner, (int) ($options['limit'] ?? 100));
+        } catch (\Throwable $e) {
+            try {
+                $this->scannerDelete($scanner);
+            } catch (\Throwable) {
+                // Cleanup failure must not hide the original scan error.
+                $this->logger->warning('HBase scanner cleanup failed', ['scanner' => $scanner]);
+            }
+
+            throw $e;
         }
+
+        $this->scannerDelete($scanner);
+
+        return $rows;
     }
 
     /**

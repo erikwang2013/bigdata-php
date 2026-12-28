@@ -41,6 +41,11 @@ final class DruidClient
         if (array_values($payload) !== $payload) {
             throw new RequestException('Invalid Druid SQL response: expected a JSON array of row objects.');
         }
+        foreach ($payload as $row) {
+            if (!is_array($row)) {
+                throw new RequestException('Invalid Druid SQL response: expected a JSON array of row objects.');
+            }
+        }
 
         $columns = $payload === [] ? [] : array_keys($payload[0]);
 

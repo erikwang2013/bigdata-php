@@ -75,6 +75,28 @@ final class CassandraConfigTest extends TestCase
         self::assertSame(['[2001:db8::1]:9042'], $config->contactPoints);
     }
 
+    public function test_empty_string_values_fall_back_to_defaults(): void
+    {
+        $config = CassandraConfig::fromArray([
+            'contact_points' => ['127.0.0.1:9042'],
+            'keyspace' => '',
+            'username' => '',
+            'password' => '',
+            'protocol_version' => '',
+            'connect_timeout' => '',
+            'timeout' => '',
+            'node_selection' => '',
+        ]);
+
+        self::assertSame('', $config->keyspace);
+        self::assertSame('', $config->username);
+        self::assertSame('', $config->password);
+        self::assertSame(4, $config->protocolVersion);
+        self::assertSame(5.0, $config->connectTimeout);
+        self::assertSame(10.0, $config->timeout);
+        self::assertSame('random', $config->nodeSelection);
+    }
+
     public function test_tls_and_verify_ssl_accept_string_booleans_and_aliases(): void
     {
         $config = CassandraConfig::fromArray([

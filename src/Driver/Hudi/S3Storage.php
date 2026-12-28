@@ -42,7 +42,7 @@ final class S3Storage implements HudiStorage
                 );
             }
 
-            $args = ['version' => 'latest', 'region' => (string) ($config['region'] ?? 'us-east-1')];
+            $args = ['version' => 'latest', 'region' => Config::string($config, ['region'], 'us-east-1') ?? 'us-east-1'];
             if (($endpoint = trim((string) ($config['endpoint'] ?? ''))) !== '') {
                 $args['endpoint'] = $endpoint;
             }
@@ -53,7 +53,7 @@ final class S3Storage implements HudiStorage
             $client = new S3Client($args);
         }
 
-        return new self($client, $bucket, trim((string) ($config['prefix'] ?? ''), '/'));
+        return new self($client, $bucket, trim(Config::string($config, ['prefix'], '') ?? '', '/'));
     }
 
     public function list(string $path): array

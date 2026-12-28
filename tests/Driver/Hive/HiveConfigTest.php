@@ -100,6 +100,32 @@ final class HiveConfigTest extends TestCase
         HiveConfig::fromArray(['host' => 'hive.local', 'transport' => 'framed']);
     }
 
+    public function test_empty_string_values_fall_back_to_defaults(): void
+    {
+        $config = HiveConfig::fromArray([
+            'host' => 'hive.local',
+            'port' => '',
+            'username' => '',
+            'password' => '',
+            'auth' => '',
+            'transport' => '',
+            'httpPath' => '',
+            'database' => '',
+            'scheme' => '',
+            'timeout' => '',
+        ]);
+
+        self::assertSame(10000, $config->port);
+        self::assertSame('php', $config->username);
+        self::assertNull($config->password);
+        self::assertSame('NONE', $config->auth);
+        self::assertSame('binary', $config->transport);
+        self::assertSame('/cliservice', $config->httpPath);
+        self::assertSame('default', $config->database);
+        self::assertSame('http', $config->scheme);
+        self::assertSame(30.0, $config->timeout);
+    }
+
     public function test_verify_ssl_and_tls_accept_string_booleans_and_aliases(): void
     {
         self::assertFalse(HiveConfig::fromArray(['host' => 'hive.local', 'verifySsl' => 'false'])->verifySsl);

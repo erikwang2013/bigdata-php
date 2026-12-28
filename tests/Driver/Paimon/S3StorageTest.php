@@ -122,6 +122,7 @@ final class S3StorageTest extends TestCase
     public function test_storage_factory_selects_local_webhdfs_and_rejects_unknown(): void
     {
         self::assertInstanceOf(LocalStorage::class, StorageFactory::create([]));
+        self::assertInstanceOf(LocalStorage::class, StorageFactory::create(['storage' => '']));
         self::assertInstanceOf(
             WebHdfsStorage::class,
             StorageFactory::create(['storage' => 'webhdfs', 'host' => 'namenode.local']),

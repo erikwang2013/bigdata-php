@@ -120,7 +120,9 @@ you prefer camelCase properties.
 ## Authentication and transports
 
 - **NONE** — Hive's default: SASL PLAIN over the Thrift socket with the
-  configured username and an empty password.
+  configured username and the dummy password `anonymous` (HiveServer2's
+  `PlainSaslServer` rejects an empty password; the configured `password` is
+  ignored).
 - **PLAIN / LDAP** — SASL PLAIN with the configured username and password.
 - **NOSASL** — plain `TSocket` + `TBufferedTransport` + `TBinaryProtocol`, no
   SASL handshake.
