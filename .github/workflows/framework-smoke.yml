@@ -45,6 +45,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      # Composer 2.10+ 默认拦截命中安全公告的依赖；Laravel 10 smoke 需要
+      # illuminate/support ^10（传递依赖 nesbot/carbon 2.x 带公告），仅测试环境关闭拦截。
+      - name: Allow test dependencies blocked by advisory policy
+        run: composer config --global policy.advisories.block false || true
+
       - name: Install package
         run: composer install --prefer-dist --no-interaction --no-dev
 
