@@ -58,7 +58,7 @@ cp ../.site-builder/data/bigdata-php.json docs/site/content.json
 ```
 
 Current snapshot: 2026-12-29, SHA-256
-`f080337dd7c1b41d26d8faa89ab000d278e081d4e9e670ded2afa40b53563ad1`.
+`61dec0545a158435a5958538eab9efef1b7809432e2f41bc9ccba90bd330184d`.
 
 ## Audit
 

@@ -118,10 +118,10 @@
         "body": "统一 HTTP/异常，Hudi/Paimon S3、DeltaLog、Hive TLS、框架配置自动发布与质量门禁落地。"
       },
       {
-        "version": "v2.2.3",
+        "version": "v2.2.4",
         "date": "2026-12-29",
-        "title": "自动注册、文档站与安全加固",
-        "body": "六个框架全部自动注册，新增独立文档页与 19 个驱动页；Trino/WebHDFS/HBase 安全加固与湖仓分页修复，329 单元测试 / 1091 断言。"
+        "title": "自动注册、文档站与审计加固",
+        "body": "六个框架全部自动注册，新增独立文档页与 19 个驱动页；审计修复 OAuth、Druid、HBase、湖仓路径与配置解析，345 单元测试 / 1150 断言。"
       }
     ]
   },
@@ -129,6 +129,12 @@
     "heading": "版本日志",
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
+      {
+        "version": "v2.2.4",
+        "date": "2026-12-29",
+        "summary": "审计修复：Iceberg OAuth 缓存与令牌校验、Druid 行校验、HBase 扫描清理错误处理、湖仓空路径拒绝与配置空串回退；同步驱动文档并新增 16 个回归测试。",
+        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.2.4"
+      },
       {
         "version": "v2.2.3",
         "date": "2026-12-29",
@@ -286,8 +292,8 @@
           "body": "Shared HTTP/exceptions, Hudi/Paimon S3, DeltaLog, Hive TLS, automatic framework config publishing, and quality gates."
         },
         {
-          "title": "Auto-registration, docs site and security",
-          "body": "All six frameworks auto-register, standalone docs and 19 driver pages ship, and security hardening covers Trino, WebHDFS, HBase and config parsing, with 329 unit tests and 1091 assertions."
+          "title": "Auto-registration, docs site and audit fixes",
+          "body": "All six frameworks auto-register, standalone docs and 19 driver pages ship, and audit fixes cover OAuth caching, Druid rows, HBase scan cleanup, lakehouse paths and config parsing, with 345 unit tests and 1150 assertions."
         }
       ]
     },
@@ -295,6 +301,9 @@
       "heading": "Changelog",
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
+        {
+          "summary": "Audit fixes: Iceberg OAuth caching and token validation, Druid row checks, HBase scan cleanup error handling, empty lakehouse base-path rejection and config empty-string fallbacks, with 16 new regression tests."
+        },
         {
           "summary": "Relax Composer advisory blocking in the test environment so Laravel 10 smoke dependencies install."
         },
