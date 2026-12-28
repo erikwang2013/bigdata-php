@@ -3,6 +3,53 @@
 All notable changes to `erikwang2013/bigdata-php` are documented here.
 Versions follow `vMAJOR.MINOR.PATCH`.
 
+## [2.2.4] - 2026-12-29
+
+### Fixed
+
+- Iceberg REST catalog OAuth token requests reject responses whose
+  `access_token` is missing or not a non-empty string, keep half the TTL for
+  tokens with short lifetimes, and cache tokens for 300 seconds when
+  `expires_in` is missing or non-positive instead of caching forever.
+- Druid SQL queries reject non-object rows in the response array with
+  `RequestException` instead of PHP array-offset warnings.
+- HBase `scan()` no longer masks the original scan error when scanner cleanup
+  also fails; the cleanup failure is logged as a warning and the scan exception
+  is rethrown.
+- Hudi, Paimon and Delta Lake table readers reject an empty or whitespace-only
+  `base_path` with `InvalidArgumentException`.
+- Configuration parsing for Doris, StarRocks, Delta Sharing, Hudi/Paimon/Delta
+  Lake WebHDFS, Hudi/Paimon S3 storage, Hive and Cassandra normalizes empty
+  strings to defaults and uses the shared `Config` helpers for ints, floats,
+  strings and booleans, so `''` no longer yields zero ports/timeouts or empty
+  schemes/regions.
+
+### Docs
+
+- Driver docs (Chinese and English) fix broken config tables for Hudi, Paimon
+  and Delta Lake, document Hive `NONE` auth's dummy `anonymous` password and
+  Iceberg OAuth token caching/validation rules, and note `base_path` and
+  `DeltaLog::open()` validation.
+- README/README_EN test counts updated.
+
+### Tests
+
+- Added 16 unit tests (59 assertions) covering the fixes above.
+- 345 unit tests / 1150 assertions; 14 integration tests / 16 assertions (6
+  skipped without external services).
+
+## [2.2.3] - 2026-12-29
+
+### Fixed
+
+- CI Laravel 10 smoke workflow disables Composer advisory blocking so Laravel
+  10 dependencies blocked by the advisory policy can be installed.
+
+### Tests
+
+- 329 unit tests / 1091 assertions; 14 integration tests / 16 assertions (6
+  skipped without external services).
+
 ## [2.2.2] - 2026-12-29
 
 ### Security

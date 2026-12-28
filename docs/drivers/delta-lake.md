@@ -55,9 +55,9 @@ $sharing = new DeltaSharingClient(DeltaSharingConfig::fromArray([
 | `endpoint`   | required | Sharing server base URL, e.g. `https://host/delta-sharing`. Trailing `/` is trimmed. |
 | `token`      | required | Bearer token sent as `Authorization: Bearer <token>` on every request. |
 | `verify_ssl` | `true`   | Verify TLS certificates.                                             |
+| `timeout`    | `30.0`   | Request timeout in seconds.                                          |
 
 String booleans and the `verifySsl` alias are accepted for `verify_ssl`.
-| `timeout`    | `30.0`   | Request timeout in seconds.                                          |
 
 ## Catalogue
 
@@ -120,6 +120,9 @@ foreach ($result->files() as $file) {
 
 The driver also ships a read-only `_delta_log` reader for Delta tables on local
 disk or WebHDFS. It is independent of Delta Sharing; open it directly:
+
+An empty or whitespace-only `base_path` passed to `DeltaLog::open()` is rejected
+with `InvalidArgumentException`.
 
 ```php
 use Erikwang2013\BigData\Driver\DeltaLake\DeltaLog;
