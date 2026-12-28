@@ -85,6 +85,9 @@ $starrocks = new StarRocksClient(StarRocksConfig::fromArray([
 `StarRocksConfig::dsn()` returns
 `mysql:host={host};port={port};dbname={database};charset={charset}`.
 
+String booleans (`"false"`, `"0"`, `"no"`, `"off"`) and the `verifySsl`
+alias are accepted for `verify_ssl`.
+
 ## Querying
 
 Both methods use a prepared statement. `$params` follows PDO conventions
@@ -123,8 +126,8 @@ echo $response['NumberLoadedRows'];
 ```
 
 The request is
-`PUT {scheme}://{host}:{httpPort}/api/{database}/{table}/_stream_load` with Basic
-auth and the `label`, `format` and `Expect: 100-continue` headers. The decoded
+`PUT {scheme}://{host}:{httpPort}/api/{database}/{table}/_stream_load` (database and
+table segments are percent-encoded) with Basic auth and the `label`, `format` and `Expect: 100-continue` headers. The decoded
 response is returned as an array. A response whose `Status` is not `Success`
 raises `Erikwang2013\BigData\Driver\StarRocks\Exception\RequestException`
 carrying StarRocks' `Message`.

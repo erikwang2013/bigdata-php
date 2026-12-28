@@ -86,7 +86,8 @@ $cassandra = new CassandraClient(CassandraConfig::fromArray([
 | `node_selection`   | `random` | `random` or `round_robin`; controls failover order only (no token-aware routing). |
 
 `contactPoints` / `contact_points` and the other snake_case keys are accepted;
-the constructor properties are camelCase/read-only.
+the constructor properties are camelCase/read-only. String booleans and the
+`verifySsl` alias are accepted for `tls` and `verify_ssl`.
 
 ## Usage
 

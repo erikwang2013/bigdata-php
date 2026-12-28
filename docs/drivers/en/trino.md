@@ -78,6 +78,10 @@ $result->raw();     // raw pages returned by the coordinator
 An `error.message` in any response page raises
 `Erikwang2013\BigData\Exception\RequestException`.
 
+`nextUri` values returned by the coordinator must share the configured origin
+(scheme, host and port), and repeated `nextUri` values raise `RequestException`.
+`cancel()` applies the same origin check.
+
 To cancel a running query, pass the `nextUri` of the statement:
 
 ```php

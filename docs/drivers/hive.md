@@ -57,8 +57,9 @@ $result->raw();     // one entry per fetched batch: ['rows' => [...], 'hasMore' 
 
 Null values are preserved as `null`. After the last result batch is fetched, the
 transport closes the server-side operation with `CloseOperation` on the
-operation handle. This is best effort: a failure while closing never turns a
-completed result set into an error.
+operation handle. Starting a new `execute()` closes any previous operation
+first. Closing is best effort: a failure while closing never turns a completed
+result set into an error.
 
 `SET` statements can be issued individually:
 
@@ -112,7 +113,8 @@ $hive = HiveClient::withTransport(
 | `timeout`    | `30.0`        | Connect/read/write timeout in seconds.                  |
 
 `http_path`, `http_scheme` and `verify_ssl` are accepted as aliases; `verifySsl`
-applies to both HTTP `https` and binary TLS. Construct `HiveConfig` directly if
+applies to both HTTP `https` and binary TLS. String booleans are accepted for
+`verifySsl` and `tls`. Construct `HiveConfig` directly if
 you prefer camelCase properties.
 
 ## Authentication and transports

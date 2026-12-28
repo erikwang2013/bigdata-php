@@ -143,7 +143,7 @@
   <text class="layer" x="58" y="812">TESTS</text>
 
   <rect x="58" y="820" width="540" height="50" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
-  <text class="box-title" x="328" y="840" text-anchor="middle">Unit suite — 296 tests, 994 assertions</text>
+  <text class="box-title" x="328" y="840" text-anchor="middle">Unit suite — 329 tests, 1091 assertions</text>
   <text class="box-sub" x="328" y="858" text-anchor="middle">mock HTTP · local fixtures · fake servers</text>
 
   <rect x="618" y="820" width="540" height="50" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
