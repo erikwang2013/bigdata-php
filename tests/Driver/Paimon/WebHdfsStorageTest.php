@@ -171,4 +171,20 @@ final class WebHdfsStorageTest extends TestCase
         self::assertFalse(WebHdfsConfig::fromArray(['host' => 'namenode.local', 'verifySsl' => '0'])->verifySsl);
         self::assertTrue(WebHdfsConfig::fromArray(['host' => 'namenode.local', 'verify_ssl' => null])->verifySsl);
     }
+
+    public function test_config_empty_strings_fall_back_to_defaults(): void
+    {
+        $config = WebHdfsConfig::fromArray([
+            'host' => 'namenode.local',
+            'port' => '',
+            'scheme' => '',
+            'user' => '',
+            'timeout' => '',
+        ]);
+
+        self::assertSame(9870, $config->port);
+        self::assertSame('http', $config->scheme);
+        self::assertSame('php', $config->user);
+        self::assertSame(30.0, $config->timeout);
+    }
 }

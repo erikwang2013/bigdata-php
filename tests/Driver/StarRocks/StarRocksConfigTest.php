@@ -53,6 +53,28 @@ final class StarRocksConfigTest extends TestCase
         StarRocksConfig::fromArray(['host' => 'starrocks.local']);
     }
 
+    public function test_empty_string_values_fall_back_to_defaults(): void
+    {
+        $config = StarRocksConfig::fromArray([
+            'host' => 'starrocks.local',
+            'database' => 'demo',
+            'port' => '',
+            'http_port' => '',
+            'scheme' => '',
+            'username' => '',
+            'password' => '',
+            'charset' => '',
+            'timeout' => '',
+        ]);
+
+        self::assertSame('mysql:host=starrocks.local;port=9030;dbname=demo;charset=utf8mb4', $config->dsn());
+        self::assertSame(8030, $config->httpPort);
+        self::assertSame('http', $config->scheme);
+        self::assertSame('root', $config->username);
+        self::assertSame('', $config->password);
+        self::assertSame(30.0, $config->timeout);
+    }
+
     public function test_verify_ssl_accepts_string_booleans_and_camel_case_alias(): void
     {
         self::assertFalse(StarRocksConfig::fromArray([

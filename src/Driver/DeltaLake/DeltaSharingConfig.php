@@ -28,7 +28,7 @@ final class DeltaSharingConfig
             endpoint: rtrim((string) $config['endpoint'], '/'),
             token: (string) $config['token'],
             verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
-            timeout: (float) ($config['timeout'] ?? 30.0),
+            timeout: Config::float($config, ['timeout'], 30.0),
         );
     }
 }

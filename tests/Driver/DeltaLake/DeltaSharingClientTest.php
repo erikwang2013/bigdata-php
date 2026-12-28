@@ -221,6 +221,17 @@ final class DeltaSharingClientTest extends TestCase
         ])->verifySsl);
     }
 
+    public function test_config_empty_timeout_falls_back_to_default(): void
+    {
+        $config = DeltaSharingConfig::fromArray([
+            'endpoint' => self::ENDPOINT,
+            'token' => 'token',
+            'timeout' => '',
+        ]);
+
+        self::assertSame(30.0, $config->timeout);
+    }
+
     private function ndjson(): string
     {
         $lines = [

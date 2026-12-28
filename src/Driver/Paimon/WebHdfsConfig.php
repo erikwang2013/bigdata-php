@@ -19,17 +19,18 @@ final class WebHdfsConfig
 
     public static function fromArray(array $config): self
     {
-        if (!isset($config['host']) || $config['host'] === '') {
+        $host = Config::string($config, ['host']);
+        if ($host === null) {
             throw new \InvalidArgumentException('WebHDFS config requires a non-empty "host".');
         }
 
         return new self(
-            host: (string) $config['host'],
-            port: (int) ($config['port'] ?? 9870),
-            scheme: (string) ($config['scheme'] ?? 'http'),
-            user: (string) ($config['user'] ?? 'php'),
+            host: $host,
+            port: Config::int($config, ['port'], 9870),
+            scheme: Config::string($config, ['scheme'], 'http') ?? 'http',
+            user: Config::string($config, ['user'], 'php') ?? 'php',
             verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
-            timeout: (float) ($config['timeout'] ?? 30.0),
+            timeout: Config::float($config, ['timeout'], 30.0),
         );
     }
 

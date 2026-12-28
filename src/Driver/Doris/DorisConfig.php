@@ -33,14 +33,14 @@ final class DorisConfig
         return new self(
             host: (string) $config['host'],
             database: (string) $config['database'],
-            port: (int) ($config['port'] ?? 9030),
-            httpPort: (int) ($config['http_port'] ?? 8030),
-            scheme: (string) ($config['scheme'] ?? 'http'),
-            username: (string) ($config['username'] ?? 'root'),
-            password: (string) ($config['password'] ?? ''),
-            charset: (string) ($config['charset'] ?? 'utf8mb4'),
+            port: Config::int($config, ['port'], 9030),
+            httpPort: Config::int($config, ['http_port'], 8030),
+            scheme: Config::string($config, ['scheme'], 'http') ?? 'http',
+            username: Config::string($config, ['username'], 'root') ?? 'root',
+            password: Config::string($config, ['password'], '') ?? '',
+            charset: Config::string($config, ['charset'], 'utf8mb4') ?? 'utf8mb4',
             verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
-            timeout: (float) ($config['timeout'] ?? 30.0),
+            timeout: Config::float($config, ['timeout'], 30.0),
         );
     }
 

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Erikwang2013\BigData\Driver\Hudi;
 
+use Erikwang2013\BigData\Support\Config;
 use GuzzleHttp\ClientInterface;
 use Psr\Log\LoggerInterface;
 
@@ -18,7 +19,7 @@ final class StorageFactory
         ?ClientInterface $http = null,
         ?LoggerInterface $logger = null,
     ): HudiStorage {
-        $storage = strtolower(trim((string) ($config['storage'] ?? 'local')));
+        $storage = strtolower(trim(Config::string($config, ['storage'], 'local') ?? 'local'));
 
         return match ($storage) {
             'local' => new LocalStorage(),
