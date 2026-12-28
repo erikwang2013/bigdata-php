@@ -3,7 +3,7 @@
 All notable changes to `erikwang2013/bigdata-php` are documented here.
 Versions follow `vMAJOR.MINOR.PATCH`.
 
-## [Unreleased]
+## [2.2.2] - 2026-12-29
 
 ### Security
 
