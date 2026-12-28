@@ -7,6 +7,8 @@ use Erikwang2013\BigData\Exception\ConnectionException;
 use Erikwang2013\BigData\Exception\RequestException;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
 use Psr\Http\Message\ResponseInterface;
 
 final class Http
@@ -63,5 +65,25 @@ final class Http
         }
 
         return $decoded;
+    }
+
+    /**
+     * Resolves a redirect Location (absolute or relative) and rejects schemes
+     * that could make the HTTP client read local or non-HTTP resources.
+     */
+    public static function resolveRedirectUri(string $currentUri, string $location): string
+    {
+        try {
+            $uri = UriResolver::resolve(new Uri($currentUri), new Uri($location));
+        } catch (\InvalidArgumentException $e) {
+            throw new RequestException('Invalid redirect Location: ' . $e->getMessage(), null, '', $e);
+        }
+
+        $scheme = strtolower($uri->getScheme());
+        if (!in_array($scheme, ['http', 'https'], true) || $uri->getHost() === '') {
+            throw new RequestException('Redirect Location must use http or https.');
+        }
+
+        return (string) $uri;
     }
 }

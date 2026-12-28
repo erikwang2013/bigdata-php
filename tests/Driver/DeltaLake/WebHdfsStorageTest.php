@@ -92,4 +92,25 @@ final class WebHdfsStorageTest extends TestCase
             self::assertSame(302, $e->statusCode);
         }
     }
+
+    public function test_rejects_non_http_redirect_location(): void
+    {
+        $storage = $this->storage([new Response(307, ['Location' => 'file:///etc/passwd'], '')]);
+
+        try {
+            $storage->read('/warehouse/tbl/_delta_log/00000000000000000000.json');
+            self::fail('Expected a RequestException for a non-http redirect.');
+        } catch (RequestException $e) {
+            self::assertStringContainsString('http', $e->getMessage());
+        }
+
+        self::assertCount(1, $this->history);
+    }
+
+    public function test_config_parses_verify_ssl_strings_and_camel_case_alias(): void
+    {
+        self::assertFalse(WebHdfsConfig::fromArray(['host' => 'namenode.local', 'verify_ssl' => 'false'])->verifySsl);
+        self::assertFalse(WebHdfsConfig::fromArray(['host' => 'namenode.local', 'verifySsl' => '0'])->verifySsl);
+        self::assertTrue(WebHdfsConfig::fromArray(['host' => 'namenode.local', 'verify_ssl' => null])->verifySsl);
+    }
 }

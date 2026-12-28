@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Erikwang2013\BigData\Driver\DeltaLake;
 
+use Erikwang2013\BigData\Support\Config;
+
 final class DeltaSharingConfig
 {
     public function __construct(
@@ -25,7 +27,7 @@ final class DeltaSharingConfig
         return new self(
             endpoint: rtrim((string) $config['endpoint'], '/'),
             token: (string) $config['token'],
-            verifySsl: (bool) ($config['verify_ssl'] ?? true),
+            verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
             timeout: (float) ($config['timeout'] ?? 30.0),
         );
     }

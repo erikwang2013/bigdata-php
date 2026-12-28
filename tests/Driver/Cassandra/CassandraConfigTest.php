@@ -74,4 +74,24 @@ final class CassandraConfigTest extends TestCase
 
         self::assertSame(['[2001:db8::1]:9042'], $config->contactPoints);
     }
+
+    public function test_tls_and_verify_ssl_accept_string_booleans_and_aliases(): void
+    {
+        $config = CassandraConfig::fromArray([
+            'contact_points' => ['127.0.0.1:9042'],
+            'tls' => 'false',
+            'verify_ssl' => 'false',
+        ]);
+        self::assertFalse($config->tls);
+        self::assertFalse($config->verifySsl);
+
+        self::assertFalse(CassandraConfig::fromArray([
+            'contact_points' => ['127.0.0.1:9042'],
+            'verifySsl' => 'off',
+        ])->verifySsl);
+        self::assertTrue(CassandraConfig::fromArray([
+            'contact_points' => ['127.0.0.1:9042'],
+            'verify_ssl' => null,
+        ])->verifySsl);
+    }
 }

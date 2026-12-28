@@ -69,7 +69,8 @@ final class WebHdfsStorage implements HudiStorage
             }
 
             // The DataNode is a different host: never forward client-level credentials.
-            $response = $this->send($this->redirectUri($location), [
+            $uri = $this->redirectUri($uri, $location);
+            $response = $this->send($uri, [
                 'headers' => null,
                 'auth' => null,
             ]);
@@ -104,9 +105,9 @@ final class WebHdfsStorage implements HudiStorage
         return in_array($response->getStatusCode(), [307, 308], true);
     }
 
-    private function redirectUri(string $location): string
+    private function redirectUri(string $currentUri, string $location): string
     {
-        $uri = new Uri($location);
+        $uri = new Uri(Http::resolveRedirectUri($currentUri, $location));
         $query = Query::parse($uri->getQuery());
         $query['user.name'] = $this->config->user;
 

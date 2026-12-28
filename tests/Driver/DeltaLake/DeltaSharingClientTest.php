@@ -202,6 +202,25 @@ final class DeltaSharingClientTest extends TestCase
         );
     }
 
+    public function test_config_parses_verify_ssl_strings_and_camel_case_alias(): void
+    {
+        self::assertFalse(DeltaSharingConfig::fromArray([
+            'endpoint' => self::ENDPOINT,
+            'token' => 'token',
+            'verify_ssl' => 'false',
+        ])->verifySsl);
+        self::assertFalse(DeltaSharingConfig::fromArray([
+            'endpoint' => self::ENDPOINT,
+            'token' => 'token',
+            'verifySsl' => 'off',
+        ])->verifySsl);
+        self::assertTrue(DeltaSharingConfig::fromArray([
+            'endpoint' => self::ENDPOINT,
+            'token' => 'token',
+            'verify_ssl' => null,
+        ])->verifySsl);
+    }
+
     private function ndjson(): string
     {
         $lines = [

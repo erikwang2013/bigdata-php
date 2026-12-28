@@ -203,4 +203,37 @@ final class WebHdfsClientTest extends TestCase
         self::assertSame('payload', (string) $second->getBody());
         self::assertFalse($second->hasHeader('Authorization'));
     }
+
+    public function test_relative_redirect_location_is_resolved_against_current_uri(): void
+    {
+        $client = $this->client([
+            new Response(307, ['Location' => '/webhdfs/v1/data/file.txt?op=OPEN'], ''),
+            new Response(200, [], 'hello'),
+        ]);
+
+        self::assertSame('hello', $client->read('/data/file.txt'));
+        self::assertCount(2, $this->history);
+
+        $second = $this->history[1]['request'];
+        self::assertSame(
+            'http://namenode.local:9870/webhdfs/v1/data/file.txt?op=OPEN&user.name=php',
+            (string) $second->getUri(),
+        );
+    }
+
+    public function test_rejects_non_http_redirect_location_without_following(): void
+    {
+        $client = $this->client([
+            new Response(307, ['Location' => 'file:///etc/passwd'], ''),
+        ]);
+
+        try {
+            $client->read('/data/file.txt');
+            self::fail('Expected RequestException.');
+        } catch (RequestException $e) {
+            self::assertStringContainsString('http', $e->getMessage());
+        }
+
+        self::assertCount(1, $this->history);
+    }
 }
