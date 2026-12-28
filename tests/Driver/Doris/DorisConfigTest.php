@@ -52,4 +52,23 @@ final class DorisConfigTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         DorisConfig::fromArray(['host' => 'doris.local']);
     }
+
+    public function test_verify_ssl_accepts_string_booleans_and_camel_case_alias(): void
+    {
+        self::assertFalse(DorisConfig::fromArray([
+            'host' => 'doris.local',
+            'database' => 'demo',
+            'verify_ssl' => 'false',
+        ])->verifySsl);
+        self::assertFalse(DorisConfig::fromArray([
+            'host' => 'doris.local',
+            'database' => 'demo',
+            'verifySsl' => '0',
+        ])->verifySsl);
+        self::assertTrue(DorisConfig::fromArray([
+            'host' => 'doris.local',
+            'database' => 'demo',
+            'verify_ssl' => null,
+        ])->verifySsl);
+    }
 }

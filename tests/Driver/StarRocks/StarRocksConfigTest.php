@@ -52,4 +52,23 @@ final class StarRocksConfigTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         StarRocksConfig::fromArray(['host' => 'starrocks.local']);
     }
+
+    public function test_verify_ssl_accepts_string_booleans_and_camel_case_alias(): void
+    {
+        self::assertFalse(StarRocksConfig::fromArray([
+            'host' => 'starrocks.local',
+            'database' => 'demo',
+            'verify_ssl' => 'false',
+        ])->verifySsl);
+        self::assertFalse(StarRocksConfig::fromArray([
+            'host' => 'starrocks.local',
+            'database' => 'demo',
+            'verifySsl' => '0',
+        ])->verifySsl);
+        self::assertTrue(StarRocksConfig::fromArray([
+            'host' => 'starrocks.local',
+            'database' => 'demo',
+            'verify_ssl' => null,
+        ])->verifySsl);
+    }
 }

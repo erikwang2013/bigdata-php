@@ -48,6 +48,28 @@ final class DorisClientTest extends TestCase
         self::assertSame('{"id":1}', (string) $request->getBody());
     }
 
+    public function test_stream_load_encodes_database_and_table_path_segments(): void
+    {
+        $stack = HandlerStack::create(new MockHandler([
+            new Response(200, [], json_encode(['Status' => 'Success'])),
+        ]));
+        $stack->push(Middleware::history($this->history));
+        $client = new DorisClient(
+            DorisConfig::fromArray(['host' => 'doris.local', 'database' => 'my db']),
+            null,
+            new Client(['handler' => $stack]),
+        );
+
+        $client->streamLoad('bad/table?x=1', '{"id":1}');
+
+        $request = $this->history[0]['request'];
+        self::assertSame(
+            'http://doris.local:8030/api/my%20db/bad%2Ftable%3Fx%3D1/_stream_load',
+            (string) $request->getUri(),
+        );
+        self::assertSame('/api/my%20db/bad%2Ftable%3Fx%3D1/_stream_load', $request->getUri()->getPath());
+    }
+
     public function test_stream_load_accepts_header_options(): void
     {
         $client = $this->client([new Response(200, [], json_encode(['Status' => 'Success']))]);
