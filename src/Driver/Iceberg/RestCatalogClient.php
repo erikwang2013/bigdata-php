@@ -123,6 +123,7 @@ final class RestCatalogClient
     {
         $items = [];
         $token = null;
+        $seenTokens = [];
 
         do {
             $page = $query + ['pageSize' => self::PAGE_SIZE];
@@ -136,8 +137,16 @@ final class RestCatalogClient
             }
 
             // The spec field is "next-page-token"; "nextPageToken" is accepted for compatibility.
-            $token = $payload['next-page-token'] ?? $payload['nextPageToken'] ?? null;
-        } while ($token !== null && $token !== '');
+            $next = $payload['next-page-token'] ?? $payload['nextPageToken'] ?? null;
+            $next = is_string($next) && $next !== '' ? $next : null;
+            if ($next !== null) {
+                if (isset($seenTokens[$next])) {
+                    throw new RequestException('Iceberg catalog returned a repeated page token.');
+                }
+                $seenTokens[$next] = true;
+            }
+            $token = $next;
+        } while ($token !== null);
 
         return $items;
     }
