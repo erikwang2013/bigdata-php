@@ -99,4 +99,12 @@ final class HiveConfigTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         HiveConfig::fromArray(['host' => 'hive.local', 'transport' => 'framed']);
     }
+
+    public function test_verify_ssl_and_tls_accept_string_booleans_and_aliases(): void
+    {
+        self::assertFalse(HiveConfig::fromArray(['host' => 'hive.local', 'verifySsl' => 'false'])->verifySsl);
+        self::assertFalse(HiveConfig::fromArray(['host' => 'hive.local', 'verify_ssl' => 'false'])->verifySsl);
+        self::assertTrue(HiveConfig::fromArray(['host' => 'hive.local', 'verifySsl' => null])->verifySsl);
+        self::assertFalse(HiveConfig::fromArray(['host' => 'hive.local', 'tls' => 'false'])->tls);
+    }
 }

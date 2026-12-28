@@ -63,8 +63,8 @@ final class StarRocksClient
             $this->config->scheme,
             $this->config->host,
             $this->config->httpPort,
-            $this->config->database,
-            $table,
+            rawurlencode($this->config->database),
+            rawurlencode($table),
         );
 
         // Stream Load options (label, format, max_filter_ratio, ...) are headers on the wire.

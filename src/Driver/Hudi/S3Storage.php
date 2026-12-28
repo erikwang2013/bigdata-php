@@ -59,20 +59,43 @@ final class S3Storage implements HudiStorage
     public function list(string $path): array
     {
         $prefix = $this->key($path) . '/';
-        $result = $this->client->listObjectsV2([
-            'Bucket' => $this->bucket,
-            'Prefix' => $prefix,
-            'Delimiter' => '/',
-        ]);
-
         $names = [];
-        foreach ($result['Contents'] ?? [] as $object) {
-            $key = (string) ($object['Key'] ?? '');
-            // Ignore the zero-byte marker S3 consoles create for "folders".
-            if ($key !== $prefix && $key !== '') {
-                $names[] = basename($key);
+        $token = null;
+        $seenTokens = [];
+
+        do {
+            $params = [
+                'Bucket' => $this->bucket,
+                'Prefix' => $prefix,
+                'Delimiter' => '/',
+            ];
+            if ($token !== null) {
+                $params['ContinuationToken'] = $token;
             }
-        }
+
+            $result = $this->client->listObjectsV2($params);
+            foreach ($result['Contents'] ?? [] as $object) {
+                $key = (string) ($object['Key'] ?? '');
+                // Ignore the zero-byte marker S3 consoles create for "folders".
+                if ($key !== $prefix && $key !== '') {
+                    $names[] = basename($key);
+                }
+            }
+
+            if (!(bool) ($result['IsTruncated'] ?? false)) {
+                break;
+            }
+
+            $next = $result['NextContinuationToken'] ?? null;
+            if (!is_string($next) || $next === '') {
+                throw new HudiException('S3 listObjectsV2 reported IsTruncated without a continuation token.');
+            }
+            if (isset($seenTokens[$next])) {
+                throw new HudiException('S3 listObjectsV2 returned a repeated continuation token.');
+            }
+            $seenTokens[$next] = true;
+            $token = $next;
+        } while (true);
 
         sort($names);
 

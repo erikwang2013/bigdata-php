@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Erikwang2013\BigData\Driver\Cassandra;
 
+use Erikwang2013\BigData\Support\Config;
+
 final class CassandraConfig
 {
     /**
@@ -64,8 +66,8 @@ final class CassandraConfig
             protocolVersion: (int) ($config['protocol_version'] ?? 4),
             connectTimeout: (float) ($config['connect_timeout'] ?? 5.0),
             timeout: (float) ($config['timeout'] ?? 10.0),
-            tls: (bool) ($config['tls'] ?? false),
-            verifySsl: (bool) ($config['verify_ssl'] ?? true),
+            tls: Config::bool($config, ['tls'], false),
+            verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
             nodeSelection: (string) ($config['node_selection'] ?? 'random'),
         );
     }

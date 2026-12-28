@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Erikwang2013\BigData\Driver\Doris;
 
+use Erikwang2013\BigData\Support\Config;
+
 final class DorisConfig
 {
     public function __construct(
@@ -37,7 +39,7 @@ final class DorisConfig
             username: (string) ($config['username'] ?? 'root'),
             password: (string) ($config['password'] ?? ''),
             charset: (string) ($config['charset'] ?? 'utf8mb4'),
-            verifySsl: (bool) ($config['verify_ssl'] ?? true),
+            verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
             timeout: (float) ($config['timeout'] ?? 30.0),
         );
     }

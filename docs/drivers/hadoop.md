@@ -71,7 +71,9 @@ $hdfs->readStream('/data/note.txt');        // Psr\Http\Message\StreamInterface
 `read()` and `write()` follow the NameNode's 307 redirect to a DataNode manually
 (up to 5 hops). The redirected request carries only `user.name`/`delegation`
 query parameters and never forwards `Authorization` or other caller headers.
-`write()` re-sends the body on every hop.
+`write()` re-sends the body on every hop. Relative `Location` values are
+resolved against the current URI; non-`http(s)` redirect targets are rejected
+before sending.
 
 ## YARN quick start
 

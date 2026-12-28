@@ -61,6 +61,64 @@ final class S3StorageTest extends TestCase
         self::assertSame('warehouse/tbl/.hoodie/hoodie.properties', $client->getCalls[0]['Key']);
     }
 
+    public function test_list_follows_continuation_tokens(): void
+    {
+        $client = new class {
+            public array $listCalls = [];
+
+            public function listObjectsV2(array $params): \ArrayObject
+            {
+                $this->listCalls[] = $params;
+                if (!isset($params['ContinuationToken'])) {
+                    return new \ArrayObject([
+                        'Contents' => [
+                            ['Key' => 'warehouse/tbl/.hoodie/timeline/'],
+                            ['Key' => 'warehouse/tbl/.hoodie/timeline/20240101000000.commit'],
+                        ],
+                        'IsTruncated' => true,
+                        'NextContinuationToken' => 'page-2',
+                    ]);
+                }
+
+                return new \ArrayObject([
+                    'Contents' => [
+                        ['Key' => 'warehouse/tbl/.hoodie/timeline/20240101000005.commit'],
+                    ],
+                    'IsTruncated' => false,
+                ]);
+            }
+        };
+        $storage = new S3Storage($client, 'my-bucket', 'warehouse');
+
+        self::assertSame(
+            ['20240101000000.commit', '20240101000005.commit'],
+            $storage->list('s3://my-bucket/tbl/.hoodie/timeline'),
+        );
+        self::assertCount(2, $client->listCalls);
+        self::assertArrayNotHasKey('ContinuationToken', $client->listCalls[0]);
+        self::assertSame('page-2', $client->listCalls[1]['ContinuationToken']);
+        self::assertSame('warehouse/tbl/.hoodie/timeline/', $client->listCalls[1]['Prefix']);
+    }
+
+    public function test_list_rejects_repeated_continuation_token(): void
+    {
+        $client = new class {
+            public function listObjectsV2(array $params): \ArrayObject
+            {
+                return new \ArrayObject([
+                    'Contents' => [['Key' => 'warehouse/tbl/.hoodie/timeline/20240101000000.commit']],
+                    'IsTruncated' => true,
+                    'NextContinuationToken' => 'stuck',
+                ]);
+            }
+        };
+        $storage = new S3Storage($client, 'my-bucket', 'warehouse');
+
+        $this->expectException(HudiException::class);
+        $this->expectExceptionMessage('continuation token');
+        $storage->list('s3://my-bucket/tbl/.hoodie/timeline');
+    }
+
     public function test_path_in_another_bucket_is_rejected(): void
     {
         $storage = new S3Storage($this->fakeClient(), 'my-bucket');

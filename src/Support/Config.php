@@ -21,7 +21,7 @@ final class Config
     public static function bool(array $config, array $keys, bool $default = true): bool
     {
         foreach ($keys as $key) {
-            if (!array_key_exists($key, $config)) {
+            if (!array_key_exists($key, $config) || $config[$key] === null || $config[$key] === '') {
                 continue;
             }
 

@@ -131,6 +131,29 @@ final class RestCatalogClientTest extends TestCase
         self::assertSame('page-2', $query['pageToken']);
     }
 
+    public function test_pagination_rejects_repeated_page_token(): void
+    {
+        $client = $this->client([
+            new Response(200, [], json_encode([
+                'namespaces' => [['analytics']],
+                'next-page-token' => 'same-token',
+            ])),
+            new Response(200, [], json_encode([
+                'namespaces' => [['raw']],
+                'next-page-token' => 'same-token',
+            ])),
+        ]);
+
+        try {
+            $client->namespaces();
+            self::fail('Expected RequestException for a repeated page token.');
+        } catch (RequestException $e) {
+            self::assertStringContainsString('page token', $e->getMessage());
+        }
+
+        self::assertCount(2, $this->history);
+    }
+
     public function test_load_table_maps_metadata(): void
     {
         $metadata = $this->metadata();

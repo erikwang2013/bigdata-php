@@ -89,8 +89,8 @@ $catalog->dropTable('analytics', 'events');
 
 List requests send `pageSize` and follow the catalog's next page token
 (`next-page-token`, also accepting `nextPageToken`) until the catalog stops
-returning one. All methods return the catalog's decoded response payloads
-verbatim.
+returning one. A repeated page token raises `RequestException` instead of
+looping. All methods return the catalog's decoded response payloads verbatim.
 
 ## Authentication
 

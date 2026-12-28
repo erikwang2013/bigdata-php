@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Erikwang2013\BigData\Driver\Hive;
 
+use Erikwang2013\BigData\Support\Config;
+
 final class HiveConfig
 {
     public function __construct(
@@ -52,10 +54,10 @@ final class HiveConfig
             transport: $transport,
             httpPath: (string) ($config['httpPath'] ?? $config['http_path'] ?? '/cliservice'),
             database: (string) ($config['database'] ?? 'default'),
-            verifySsl: (bool) ($config['verifySsl'] ?? $config['verify_ssl'] ?? true),
+            verifySsl: Config::bool($config, ['verifySsl', 'verify_ssl'], true),
             timeout: (float) ($config['timeout'] ?? 30.0),
             scheme: $scheme,
-            tls: (bool) ($config['tls'] ?? false),
+            tls: Config::bool($config, ['tls'], false),
         );
     }
 }

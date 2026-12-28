@@ -13,14 +13,7 @@ class ConfigProvider
     {
         $template = __DIR__ . '/config/bigdata.php';
 
-        if (defined('BASE_PATH')) {
-            ConfigPublisher::publishIfMissing(
-                $template,
-                BASE_PATH . '/config/autoload/bigdata.php',
-            );
-        }
-
-        return [
+        $provider = [
             'dependencies' => [
                 Manager::class => static function ($container) use ($template): Manager {
                     $config = $container->get(ConfigInterface::class)->get('bigdata', []);
@@ -31,14 +24,23 @@ class ConfigProvider
                     return new Manager($config);
                 },
             ],
-            'publish' => [
+        ];
+
+        if (defined('BASE_PATH')) {
+            ConfigPublisher::publishIfMissing(
+                $template,
+                BASE_PATH . '/config/autoload/bigdata.php',
+            );
+            $provider['publish'] = [
                 [
                     'id' => 'bigdata',
                     'description' => 'BigData driver configuration',
-                    'source' => __DIR__ . '/config/bigdata.php',
+                    'source' => $template,
                     'destination' => BASE_PATH . '/config/autoload/bigdata.php',
                 ],
-            ],
-        ];
+            ];
+        }
+
+        return $provider;
     }
 }

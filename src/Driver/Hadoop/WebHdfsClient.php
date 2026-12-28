@@ -130,9 +130,10 @@ final class WebHdfsClient
 
             // The DataNode is a different host: drop both default headers and
             // client-level auth, which Guzzle would otherwise re-apply.
+            $uri = $this->redirectUri($uri, $location);
             $response = $this->send(
                 $method,
-                $this->redirectUri($location),
+                $uri,
                 array_merge($options, ['headers' => null, 'auth' => null]),
             );
         }
@@ -171,9 +172,9 @@ final class WebHdfsClient
         return in_array($response->getStatusCode(), [307, 308], true);
     }
 
-    private function redirectUri(string $location): string
+    private function redirectUri(string $currentUri, string $location): string
     {
-        $uri = new Uri($location);
+        $uri = new Uri(Http::resolveRedirectUri($currentUri, $location));
         $query = Query::parse($uri->getQuery());
         $query['user.name'] = $this->config->user;
 

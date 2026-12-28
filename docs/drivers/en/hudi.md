@@ -93,11 +93,14 @@ $table = HudiTable::open('/warehouse/orders', $storage);
 | `scheme`     | `http`   | `http` or `https`.                                   |
 | `user`       | `php`    | Sent as the `user.name` query parameter.             |
 | `verify_ssl` | `true`   | Verify TLS certificates.                             |
+
+String booleans and the `verifySsl` alias are accepted for `verify_ssl`.
 | `timeout`    | `30.0`   | Request timeout in seconds.                          |
 
 `WebHdfsStorage` uses `op=LISTSTATUS` to list a directory and `op=OPEN` to read a
-file, following the DataNode redirect manually. Client-level default headers and
-`auth` are not forwarded to the DataNode hop. An optional PSR-3 logger can be
+file, following the DataNode redirect manually; relative `Location` values are
+resolved and only `http`/`https` targets are accepted. Client-level default
+headers and `auth` are not forwarded to the DataNode hop. An optional PSR-3 logger can be
 passed as the third constructor argument; every request (including redirect hops)
 is logged at debug level with the method and URI only.
 
@@ -134,7 +137,8 @@ S3 keys:
 
 `base_path` may be relative (resolved under `prefix`) or absolute
 (`s3://bucket/warehouse/orders`); an absolute path must name the configured
-bucket.
+bucket. Directory listings follow `IsTruncated` / `NextContinuationToken`
+across all pages and raise a driver exception on a missing or repeated token.
 
 Direct instantiation:
 

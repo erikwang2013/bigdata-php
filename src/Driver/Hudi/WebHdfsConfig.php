@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Erikwang2013\BigData\Driver\Hudi;
 
+use Erikwang2013\BigData\Support\Config;
+
 final class WebHdfsConfig
 {
     public function __construct(
@@ -26,7 +28,7 @@ final class WebHdfsConfig
             port: (int) ($config['port'] ?? 9870),
             scheme: (string) ($config['scheme'] ?? 'http'),
             user: (string) ($config['user'] ?? 'php'),
-            verifySsl: (bool) ($config['verify_ssl'] ?? true),
+            verifySsl: Config::bool($config, ['verify_ssl', 'verifySsl'], true),
             timeout: (float) ($config['timeout'] ?? 30.0),
         );
     }

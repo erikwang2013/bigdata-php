@@ -3,6 +3,39 @@
 All notable changes to `erikwang2013/bigdata-php` are documented here.
 Versions follow `vMAJOR.MINOR.PATCH`.
 
+## [2.2.2] - 2026-12-29
+
+### Security
+
+- Trino `query()` rejects `nextUri` values and `cancel()` rejects URIs whose
+  scheme, host or port differs from the configured origin, and repeated
+  `nextUri` values raise `RequestException` instead of looping.
+- WebHDFS redirects (Hadoop, Delta Lake, Hudi, Paimon) resolve relative
+  `Location` headers and reject non-`http(s)` targets before sending.
+- Doris and StarRocks Stream Load percent-encode the database and table path
+  segments so names cannot inject path or query components.
+- Boolean config parsing treats `null`/`''` as unset (an explicit `null`
+  previously disabled TLS verification where `Config::bool()` was used), parses
+  string booleans such as `"false"` correctly, and accepts `verifySsl` aliases
+  in Doris, StarRocks, Delta Sharing, WebHDFS, Hive and Cassandra configs.
+- The Hyperf `ConfigProvider` no longer references undefined `BASE_PATH` (which
+  raised a fatal error) and only declares the publish path when it is defined.
+
+### Fixed
+
+- Iceberg REST catalog pagination rejects repeated page tokens instead of
+  looping indefinitely.
+- Hudi and Paimon S3 storage follows `IsTruncated` / `NextContinuationToken`
+  across all pages and raises a driver exception on a missing or repeated
+  continuation token.
+- Hive `ThriftTransport::execute()` closes the previous operation before
+  running a new statement.
+
+### Tests
+
+- 329 unit tests / 1091 assertions; 14 integration tests / 16 assertions (6
+  skipped without external services).
+
 ## [2.2.1] - 2026-11-05
 
 ### Security

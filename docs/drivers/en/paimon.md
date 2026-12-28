@@ -89,10 +89,13 @@ $table = PaimonTable::open('/warehouse/orders', $storage);
 | `scheme`     | `http`   | `http` or `https`.                                   |
 | `user`       | `php`    | Sent as the `user.name` query parameter.             |
 | `verify_ssl` | `true`   | Verify TLS certificates.                             |
+
+String booleans and the `verifySsl` alias are accepted for `verify_ssl`.
 | `timeout`    | `30.0`   | Request timeout in seconds.                          |
 
-The WebHDFS storage follows the NameNode redirect to the DataNode manually and
-does not forward client-level `auth` headers to that hop. An optional PSR-3
+The WebHDFS storage follows the NameNode redirect to the DataNode manually
+(resolving relative `Location` values and accepting only `http`/`https`
+targets) and does not forward client-level `auth` headers to that hop. An optional PSR-3
 logger can be passed as the third constructor argument.
 
 ### S3-compatible object storage
@@ -128,7 +131,8 @@ S3 keys:
 
 `base_path` may be relative (resolved under `prefix`) or absolute
 (`s3://bucket/warehouse/orders`); an absolute path must name the configured
-bucket.
+bucket. Directory listings follow `IsTruncated` / `NextContinuationToken`
+across all pages and raise a driver exception on a missing or repeated token.
 
 Direct instantiation:
 

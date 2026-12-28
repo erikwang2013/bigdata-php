@@ -143,7 +143,7 @@
   <text class="layer" x="58" y="812">测试</text>
 
   <rect x="58" y="820" width="540" height="50" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
-  <text class="box-title" x="328" y="840" text-anchor="middle">单元测试 — 296 个测试、994 个断言</text>
+  <text class="box-title" x="328" y="840" text-anchor="middle">单元测试 — 329 个测试、1091 个断言</text>
   <text class="box-sub" x="328" y="858" text-anchor="middle">模拟 HTTP · 本地夹具 · 假服务器</text>
 
   <rect x="618" y="820" width="540" height="50" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
