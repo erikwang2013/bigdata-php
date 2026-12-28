@@ -97,7 +97,7 @@
   },
   "iterations": {
     "heading": "从十九个包到一个入口",
-    "sub": "四次关键发布，把驱动、框架、测试与质量门禁逐步补齐。",
+    "sub": "四次关键发布，把驱动、框架、测试、安全与质量门禁逐步补齐。",
     "items": [
       {
         "version": "v1.0.0",
@@ -106,22 +106,22 @@
         "body": "首个 Composer 包落地，19 个平台收成 21 个驱动键。"
       },
       {
-        "version": "v1.1.0",
-        "date": "2026-10-29",
-        "title": "PHP 8 与六框架适配",
-        "body": "移除 PHP 8.1 语法，补齐六个框架适配器与四张架构图。"
-      },
-      {
         "version": "v1.2.0",
         "date": "2026-10-30",
-        "title": "集成测试与驱动增强",
-        "body": "补集成测试，Cassandra 分页与写入、Hudi 1.0、框架冒烟测试。"
+        "title": "PHP 8、六框架与集成测试",
+        "body": "移除 PHP 8.1 语法，补齐六个框架适配器与四张架构图；补集成测试、Cassandra 分页与写入、Hudi 1.0 和框架冒烟测试。"
       },
       {
         "version": "v2.0.0",
         "date": "2026-10-30",
         "title": "共享支持层与湖仓增强",
         "body": "统一 HTTP/异常，Hudi/Paimon S3、DeltaLog、Hive TLS、框架配置自动发布与质量门禁落地。"
+      },
+      {
+        "version": "v2.2.3",
+        "date": "2026-12-29",
+        "title": "自动注册、文档站与安全加固",
+        "body": "六个框架全部自动注册，新增独立文档页与 19 个驱动页；Trino/WebHDFS/HBase 安全加固与湖仓分页修复，329 单元测试 / 1091 断言。"
       }
     ]
   },
@@ -129,6 +129,24 @@
     "heading": "版本日志",
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
+      {
+        "version": "v2.2.3",
+        "date": "2026-12-29",
+        "summary": "CI 在测试环境关闭 Composer 安全公告拦截，使 Laravel 10 冒烟测试依赖可正常安装。",
+        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.2.3"
+      },
+      {
+        "version": "v2.2.2",
+        "date": "2026-12-29",
+        "summary": "安全加固：Trino/WebHDFS 同源与重定向校验、Doris/StarRocks 路径编码、布尔配置解析与 Hyperf BASE_PATH 修复；修复湖仓分页与 Hive 连接关闭。",
+        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.2.2"
+      },
+      {
+        "version": "v2.2.1",
+        "date": "2026-11-05",
+        "summary": "安全加固：HBase 拒绝跨源 scanner URL，站点脚本强制 HTTPS、nginx 增加 HSTS/CSP，配置发布目录权限收紧为 0755；CI 固定 Actions SHA。",
+        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.2.1"
+      },
       {
         "version": "v2.2.0",
         "date": "2026-10-30",
@@ -146,24 +164,6 @@
         "date": "2026-10-30",
         "summary": "配置自动发布改为临时文件加原子重命名，避免并发 worker 读到半截配置。",
         "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.1.1"
-      },
-      {
-        "version": "v2.1.0",
-        "date": "2026-10-30",
-        "summary": "框架首次启动自动发布配置模板；修复 Hive SASL 登录与 Laravel 冒烟依赖，Dependabot 仅更新 GitHub Actions。",
-        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.1.0"
-      },
-      {
-        "version": "v1.2.4",
-        "date": "2026-10-30",
-        "summary": "site/ 不再进入仓库、tag 与 release 归档。",
-        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v1.2.4"
-      },
-      {
-        "version": "v2.0.0",
-        "date": "2026-10-30",
-        "summary": "共享 HTTP/异常层、Hudi/Paimon S3、DeltaLog、Hive TLS、PHPStan 与框架冒烟测试。",
-        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.0.0"
       }
     ]
   },
@@ -271,23 +271,23 @@
     },
     "iterations": {
       "heading": "How the package grew",
-      "sub": "Four releases that added drivers, frameworks, tests, and quality gates.",
+      "sub": "Four releases that added drivers, frameworks, tests, security, and quality gates.",
       "items": [
         {
           "title": "Unify 19 platforms",
           "body": "The first Composer package ships 19 platforms as 21 driver keys."
         },
         {
-          "title": "PHP 8 and six adapters",
-          "body": "PHP 8.1 syntax is removed, six framework adapters and four diagrams land."
-        },
-        {
-          "title": "Integration tests and drivers",
-          "body": "Integration tests, Cassandra paging and writes, Hudi 1.0, and framework smoke tests."
+          "title": "PHP 8, six adapters and integration tests",
+          "body": "PHP 8.1 syntax is removed, six framework adapters and diagrams land, with integration tests, Cassandra paging and writes, Hudi 1.0, and framework smoke tests."
         },
         {
           "title": "Shared support layer and lakehouse upgrades",
           "body": "Shared HTTP/exceptions, Hudi/Paimon S3, DeltaLog, Hive TLS, automatic framework config publishing, and quality gates."
+        },
+        {
+          "title": "Auto-registration, docs site and security",
+          "body": "All six frameworks auto-register, standalone docs and 19 driver pages ship, and security hardening covers Trino, WebHDFS, HBase and config parsing, with 329 unit tests and 1091 assertions."
         }
       ]
     },
@@ -296,6 +296,15 @@
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
         {
+          "summary": "Relax Composer advisory blocking in the test environment so Laravel 10 smoke dependencies install."
+        },
+        {
+          "summary": "Security hardening: same-origin nextUri/cancel checks for Trino, WebHDFS redirect validation, Doris/StarRocks path encoding, boolean config parsing and Hyperf BASE_PATH fixes; fix lakehouse pagination and Hive operation handling."
+        },
+        {
+          "summary": "Security hardening: HBase rejects cross-origin scanner URLs; site counter script forced to HTTPS, nginx adds HSTS/CSP, config publish dirs use 0755; CI pins Actions SHAs."
+        },
+        {
           "summary": "All six frameworks auto-register; standalone docs and 19 driver pages, refreshed install docs, diagrams and social previews."
         },
         {
@@ -303,15 +312,6 @@
         },
         {
           "summary": "Config auto-publishing now uses an atomic temp-file rename so concurrent workers never read a partial file."
-        },
-        {
-          "summary": "Framework config templates publish on first boot; fix Hive SASL login and Laravel smoke dependencies; Dependabot updates GitHub Actions only."
-        },
-        {
-          "summary": "site/ is excluded from the repository, tags, and release archives."
-        },
-        {
-          "summary": "Shared HTTP/exception layer, Hudi/Paimon S3, DeltaLog, Hive TLS, PHPStan, and framework smoke tests."
         }
       ]
     },
