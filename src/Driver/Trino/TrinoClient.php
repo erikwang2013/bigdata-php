@@ -40,6 +40,7 @@ final class TrinoClient
             $columns = [];
             $rows = [];
             $raw = [];
+            $seen = [];
 
             while (true) {
                 if (isset($payload['error']['message'])) {
@@ -58,6 +59,15 @@ final class TrinoClient
                 if ($nextUri === null) {
                     break;
                 }
+                if (!is_string($nextUri)) {
+                    throw new RequestException('Trino response returned an invalid nextUri.');
+                }
+
+                $nextUri = $this->validateUri($nextUri);
+                if (isset($seen[$nextUri])) {
+                    throw new RequestException('Trino response repeated nextUri: ' . $nextUri);
+                }
+                $seen[$nextUri] = true;
 
                 $this->logger->debug('Trino request', ['method' => 'GET', 'uri' => $nextUri]);
                 $payload = Http::json('GET', $nextUri, $this->options());
@@ -72,7 +82,7 @@ final class TrinoClient
 
     public function cancel(string $nextUri): void
     {
-        Http::request('DELETE', $nextUri, $this->options());
+        Http::request('DELETE', $this->validateUri($nextUri), $this->options());
     }
 
     public function catalogs(): array
@@ -117,6 +127,50 @@ final class TrinoClient
     private function quoteIdentifier(string $identifier): string
     {
         return '"' . str_replace('"', '""', $identifier) . '"';
+    }
+
+    /**
+     * Only follow URLs on the configured coordinator origin so auth headers
+     * cannot be forwarded to another host by a forged response.
+     */
+    private function validateUri(string $uri): string
+    {
+        $base = parse_url($this->config->baseUri());
+        $target = parse_url($uri);
+
+        if (!is_array($base) || !is_array($target)
+            || !isset($base['scheme'], $base['host'], $target['scheme'], $target['host'])
+        ) {
+            throw new RequestException('Trino URI must be an http(s) URL on the configured origin.');
+        }
+
+        $scheme = strtolower($target['scheme']);
+        $baseScheme = strtolower($base['scheme']);
+        $port = $this->effectivePort($scheme, $target['port'] ?? null);
+        $basePort = $this->effectivePort($baseScheme, $base['port'] ?? null);
+
+        if (!in_array($scheme, ['http', 'https'], true)
+            || $scheme !== $baseScheme
+            || strtolower($target['host']) !== strtolower($base['host'])
+            || $port !== $basePort
+        ) {
+            throw new RequestException('Trino URI must match the configured origin (scheme, host and port).');
+        }
+
+        return $uri;
+    }
+
+    private function effectivePort(string $scheme, ?int $port): ?int
+    {
+        if ($port !== null) {
+            return $port;
+        }
+
+        return match ($scheme) {
+            'http' => 80,
+            'https' => 443,
+            default => null,
+        };
     }
 
     private function options(array $extra = []): array

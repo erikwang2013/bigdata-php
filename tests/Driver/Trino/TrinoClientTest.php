@@ -154,4 +154,75 @@ final class TrinoClientTest extends TestCase
             self::assertSame(304, $e->statusCode);
         }
     }
+
+    public function test_query_rejects_next_uri_on_another_origin(): void
+    {
+        foreach ([
+            'http://attacker.example/v1/statement/q1/1',
+            'http://trino.local:8081/v1/statement/q1/1',
+            'https://trino.local:8080/v1/statement/q1/1',
+            '//attacker.example/v1/statement/q1/1',
+        ] as $nextUri) {
+            $this->history = [];
+            $client = $this->client([
+                new Response(200, [], json_encode([
+                    'id' => 'q1',
+                    'nextUri' => $nextUri,
+                    'columns' => [],
+                    'data' => [],
+                ])),
+            ]);
+
+            try {
+                $client->query('SELECT 1');
+                self::fail('Expected RequestException for nextUri ' . $nextUri);
+            } catch (RequestException $e) {
+                self::assertStringContainsString('origin', $e->getMessage());
+            }
+
+            self::assertCount(1, $this->history, $nextUri);
+        }
+    }
+
+    public function test_query_rejects_repeated_next_uri(): void
+    {
+        $nextUri = 'http://trino.local:8080/v1/statement/q1/1';
+        $client = $this->client([
+            new Response(200, [], json_encode([
+                'id' => 'q1',
+                'nextUri' => $nextUri,
+                'columns' => [],
+                'data' => [],
+            ])),
+            new Response(200, [], json_encode([
+                'id' => 'q1',
+                'nextUri' => $nextUri,
+                'columns' => [],
+                'data' => [],
+            ])),
+        ]);
+
+        try {
+            $client->query('SELECT 1');
+            self::fail('Expected RequestException for a repeated nextUri.');
+        } catch (RequestException $e) {
+            self::assertStringContainsString('nextUri', $e->getMessage());
+        }
+
+        self::assertCount(2, $this->history);
+    }
+
+    public function test_cancel_rejects_uri_on_another_origin(): void
+    {
+        $client = $this->client([new Response(204)]);
+
+        try {
+            $client->cancel('http://attacker.example/v1/statement/q1/1');
+            self::fail('Expected RequestException.');
+        } catch (RequestException $e) {
+            self::assertStringContainsString('origin', $e->getMessage());
+        }
+
+        self::assertCount(0, $this->history);
+    }
 }
