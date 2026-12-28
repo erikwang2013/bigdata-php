@@ -102,6 +102,7 @@ final class ThriftTransport implements HiveTransport
     public function execute(string $sql): array
     {
         $this->open();
+        $this->closeOperation();
 
         $response = $this->rpc(fn () => $this->client()->ExecuteStatement(new TExecuteStatementReq([
             'sessionHandle' => $this->session,

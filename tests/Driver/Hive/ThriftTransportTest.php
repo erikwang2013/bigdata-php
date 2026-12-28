@@ -180,6 +180,22 @@ final class ThriftTransportTest extends TestCase
         self::assertCount(1, $client->requests['FetchResults']);
     }
 
+    public function test_execute_closes_previous_operation(): void
+    {
+        $client = new ScriptedClient();
+        $client->openSessionResponse = self::openSessionResponse();
+        $client->executeStatementResponse = self::executeStatementResponse();
+        $client->getResultSetMetadataResponse = self::metadataResponse();
+        $client->closeOperationResponse = new TCloseOperationResp(['status' => self::successStatus()]);
+
+        $transport = new ThriftTransport(HiveConfig::fromArray(['host' => 'hive.local']), $client);
+        $first = $transport->execute('SELECT 1');
+        $transport->execute('SELECT 2');
+
+        self::assertArrayHasKey('CloseOperation', $client->requests);
+        self::assertSame($first['handle'], $client->requests['CloseOperation'][0]->operationHandle);
+    }
+
     public function test_fetch_returns_rows_when_close_operation_fails(): void
     {
         $client = new ScriptedClient();
