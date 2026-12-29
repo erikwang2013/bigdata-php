@@ -50,14 +50,14 @@
 - **可注入的 HTTP 与日志**：默认使用 Guzzle 7 和 `psr/log`，也可以在创建驱动或直接实例化时注入自定义 `ClientInterface` / `LoggerInterface`，便于测试和复用连接配置。
 - **湖仓元数据只读**：Iceberg REST Catalog、Hudi `.hoodie` 时间线、Paimon schema/snapshot、Delta Sharing 文件清单。
 - **无自动重试、无统一 SQL 层**：不做查询改写、事务编排、连接池或 ORM；每个驱动保持目标系统本身的语义。
-- **PHP 8.0+**：核心包不依赖任何框架；Laravel、ThinkPHP、Webman、Hyperf、Yii2、Yii3 适配器均为可选薄封装。
+- **PHP 8.0+**：核心包不依赖任何框架，CI 在 PHP 8.1–8.6 上运行单元测试（另有 PHP 8.0 冒烟与全量通道）；Laravel、ThinkPHP、Webman、Hyperf、Yii2、Yii3 适配器均为可选薄封装。
 - **测试覆盖**：345 个单元测试、1150 个断言，另有 14 个集成测试（16 个断言，缺少外部服务时自动跳过），使用 mock HTTP、本地 fixture 和 fake server，不依赖真实集群。
 
 ## 3. 环境要求
 
 | 组件 | 要求 |
 |---|---|
-| PHP | 8.0+ |
+| PHP | 8.0+（CI 覆盖 8.0–8.6；质量、集成与发布工作流使用 8.6） |
 | guzzlehttp/guzzle | ^7.0，随包自动安装 |
 | psr/log | ^3.0，随包自动安装 |
 | ext-pdo_mysql | 可选；Doris、StarRocks 的 SQL 需要；Stream Load 是纯 HTTP，不需要 |
@@ -230,7 +230,7 @@ $airflow = app('bigdata')->driver('airflow');
 
 ### ThinkPHP
 
-包在 `extra.think.services` 中声明服务。使用 `topthink/think` 骨架时，`composer require` 触发的 `post-autoload-dump` 会自动执行 `php think service:discover`；旧项目或自定义骨架没有该脚本时，手动执行一次。首次启动会自动写入 `config/bigdata.php`，无需复制模板。
+包在 `extra.think.services` 中声明服务。使用 `topthink/think` 骨架时，`composer require` 触发的 `post-autoload-dump` 会自动执行 `php think service:discover`；旧项目或自定义骨架没有该脚本时，手动执行一次。首次启动会自动写入 `config/bigdata.php`，无需复制模板。已在全新 ThinkPHP 8.1 项目（PHP 8.5/8.6）验证自动发现与启动；包不定义任何全局助手函数，不会覆盖 ThinkPHP 的 `app()`、`env()` 等助手。
 
 ```php
 $manager = app('bigdata');

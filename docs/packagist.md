@@ -49,7 +49,7 @@ CI must be green before tagging.
    git push origin v2.2.0
    ```
 3. The tag push triggers `.github/workflows/release.yml`, which runs the tests
-   on PHP 8.5 and creates the GitHub release
+   on PHP 8.6 and creates the GitHub release
    (`gh release create v2.2.0 --title v2.2.0 --generate-notes --verify-tag`).
 4. The same tag push reaches Packagist via the webhook, which publishes
    version `v2.2.0`. Users install it with:

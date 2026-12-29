@@ -130,6 +130,12 @@
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
       {
+        "version": "v2.2.5",
+        "date": "2026-12-29",
+        "summary": "PHP 8.5/8.6 兼容：CI 矩阵与质量、集成、发布工作流覆盖 PHP 8.6，setup-php 升级至 2.41.0；在全新 ThinkPHP 8 应用验证自动发现与启动，全量测试与 PHPStan 通过。",
+        "url": "https://github.com/erikwang2013/bigdata-php/releases/tag/v2.2.5"
+      },
+      {
         "version": "v2.2.4",
         "date": "2026-12-29",
         "summary": "审计修复：Iceberg OAuth 缓存与令牌校验、Druid 行校验、HBase 扫描清理错误处理、湖仓空路径拒绝与配置空串回退；同步驱动文档并新增 16 个回归测试。",
@@ -301,6 +307,9 @@
       "heading": "Changelog",
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
+        {
+          "summary": "PHP 8.5/8.6 compatibility: CI matrix and quality, integration and release workflows cover PHP 8.6 with setup-php 2.41.0; auto-discovery and boot verified in a fresh ThinkPHP 8 app, with the full test suite and PHPStan green."
+        },
         {
           "summary": "Audit fixes: Iceberg OAuth caching and token validation, Druid row checks, HBase scan cleanup error handling, empty lakehouse base-path rejection and config empty-string fallbacks, with 16 new regression tests."
         },

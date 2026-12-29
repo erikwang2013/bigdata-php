@@ -19,6 +19,13 @@ php think service:discover
 
 Run that command by hand only when the project has no such script.
 
+Verified in a fresh `topthink/think` 8.1 project on PHP 8.5 and 8.6:
+`php think service:discover` exits 0, the first boot publishes
+`config/bigdata.php`, and `app('bigdata')` resolves the `Manager`. The package
+defines no global helper functions, so ThinkPHP helpers such as `app()`,
+`env()`, `config()`, `event()`, and `base_path()` are not shadowed at Composer
+autoload time.
+
 Without auto-discovery, list the service in `app/service.php`:
 
 ```php

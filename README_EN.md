@@ -50,14 +50,14 @@ Covered platforms: **Trino, Hadoop, Hive, Spark, Flink, Doris, StarRocks, Kylin,
 - **Injectable HTTP and logging**: Guzzle 7 and `psr/log` are used by default, and a custom `ClientInterface` / `LoggerInterface` can be injected when creating a driver or instantiating directly, which helps with testing and sharing connection settings.
 - **Read-only lakehouse metadata**: Iceberg REST Catalog, Hudi `.hoodie` timeline, Paimon schema/snapshot, Delta Sharing file manifests.
 - **No automatic retries, no unified SQL layer**: no query rewriting, transaction orchestration, connection pooling, or ORM; each driver preserves the semantics of the target system.
-- **PHP 8.0+**: the core package depends on no framework; the Laravel, ThinkPHP, Webman, Hyperf, Yii2, and Yii3 adapters are all optional thin wrappers.
+- **PHP 8.0+**: the core package depends on no framework and CI runs the unit suite on PHP 8.1–8.6 (plus dedicated PHP 8.0 smoke and full lanes); the Laravel, ThinkPHP, Webman, Hyperf, Yii2, and Yii3 adapters are all optional thin wrappers.
 - **Test coverage**: 345 unit tests and 1150 assertions, plus 14 integration tests (16 assertions, automatically skipped when external services are unavailable), using mock HTTP, local fixtures, and a fake server, with no dependency on a real cluster.
 
 ## 3. Requirements
 
 | Component | Requirement |
 |---|---|
-| PHP | 8.0+ |
+| PHP | 8.0+ (CI covers 8.0–8.6; quality, integration and release workflows run on 8.6) |
 | guzzlehttp/guzzle | ^7.0, installed automatically with the package |
 | psr/log | ^3.0, installed automatically with the package |
 | ext-pdo_mysql | Optional; required for Doris/StarRocks SQL; Stream Load is plain HTTP |
@@ -230,7 +230,7 @@ $airflow = app('bigdata')->driver('airflow');
 
 ### ThinkPHP
 
-The package declares the service under `extra.think.services`. With the `topthink/think` skeleton, the `post-autoload-dump` script runs `php think service:discover` after `composer require`; run it once by hand only for older or custom skeletons without that script. The service writes `config/bigdata.php` on first boot, so no template copy is needed.
+The package declares the service under `extra.think.services`. With the `topthink/think` skeleton, the `post-autoload-dump` script runs `php think service:discover` after `composer require`; run it once by hand only for older or custom skeletons without that script. The service writes `config/bigdata.php` on first boot, so no template copy is needed. Auto-discovery and boot are verified in a fresh ThinkPHP 8.1 app on PHP 8.5 and 8.6; the package defines no global helper functions, so ThinkPHP helpers such as `app()` and `env()` are never shadowed.
 
 ```php
 $manager = app('bigdata');

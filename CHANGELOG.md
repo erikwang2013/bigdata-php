@@ -3,6 +3,25 @@
 All notable changes to `erikwang2013/bigdata-php` are documented here.
 Versions follow `vMAJOR.MINOR.PATCH`.
 
+## [2.2.5] - 2026-12-29
+
+### Changed
+
+- CI matrix adds PHP 8.6; framework smoke adds PHP 8.5 and 8.6; quality,
+  integration and release workflows run on PHP 8.6. setup-php is bumped to
+  2.41.0, which adds PHP 8.6 support.
+- Verified on PHP 8.5.6 and PHP 8.6.1 with no runtime code changes: 345 unit
+  tests / 1150 assertions and 14 integration tests / 16 assertions pass on
+  PHP 8.5.6; the same suite passes on PHP 8.6.1 with no deprecations or
+  warnings, and PHPStan reports no errors. A fresh ThinkPHP 8.1.4 app passes
+  `php think service:discover`, boots, publishes `config/bigdata.php`, and
+  resolves `bigdata` on both PHP versions.
+
+### Docs
+
+- README, ThinkPHP guides, Packagist notes and the static site document PHP
+  8.5/8.6 support and the ThinkPHP auto-discovery check.
+
 ## [2.2.4] - 2026-12-29
 
 ### Fixed
